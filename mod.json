@@ -1,12 +1,11 @@
 {
-	"geode": "4.8.0",
+	"geode": "6.0.0",
 	"gd": {
-		"win": "2.2074",
-		"mac": "2.2074"
+		"win": "2.2091"
 	},
 	"id": "silverstar.scroll_clicking",
 	"name": "Scroll Clicking",
-	"version": "v2.1.1",
+	"version": "v2.1.2",
 	"developers": [
 		"SILVERSTAR",
 		"HexCodesGMD"
@@ -22,12 +21,6 @@
 			"version": ">=1.0.0"
 		}
 	},
-	"dependencies": {
-		"geode.custom-keybinds": {
-			"version": ">=v1.10.4",
-			"importance": "required"
-		}
-	},
 	"links": {
 		"source": "https://github.com/silver984/Scroll-Clicking"
 	},
@@ -37,6 +30,13 @@
 		"cheat"
 	],
 	"settings": {
+		"open-menu": {
+			"type": "keybind",
+			"name": "Open Menu",
+			"description": "Open Scroll Clicking's menu.",
+			"category": "universal",
+			"default": "F1"
+		},
 		"toggle": {
 			"name": "Turn Scroll Clicking ON",
 			"type": "bool",
