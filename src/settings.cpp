@@ -14,7 +14,7 @@ T getSettings(std::string name) {
             T val = Mod::get()->getSettingValue<T>(name);
             cache[name] = val;
 
-            listenForSettingChangesV3<T>(name, [name](T newVal) {
+            listenForSettingChanges<T>(name, [name](T newVal) {
                 std::lock_guard lock(mutex);
                 cache[name] = newVal;
                 });
