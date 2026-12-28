@@ -37,15 +37,16 @@ class $modify(GJBaseGameLayer) {
         return true;
     }
 
-    void processCommands(float p0) {
-        if (!globals.settings.isModEnabled) return GJBaseGameLayer::processCommands(p0);
-        GJBaseGameLayer::processCommands(p0); // everything does NOT work unless you call early for some reason
+    // GD 2.2091: processCommands(float dt, bool isHalfTick, bool isLastTick)
+    void processCommands(float dt, bool isHalfTick, bool isLastTick) {
+        if (!globals.settings.isModEnabled) return GJBaseGameLayer::processCommands(dt, isHalfTick, isLastTick);
+        GJBaseGameLayer::processCommands(dt, isHalfTick, isLastTick); // everything does NOT work unless you call early for some reason
 
         static auto& scroll = globals.scrollState;
         static auto& settings = globals.settings;
 
         if (scroll.velocity >= 0.5f)
-            scroll.velocity *= std::pow(0.01f, p0);
+            scroll.velocity *= std::pow(0.01f, dt);
         else scroll.velocity = 0.f;
 
         static float velocityDiff;
@@ -83,7 +84,7 @@ class $modify(GJBaseGameLayer) {
         state.phaseFrames++;
         if (settings.isStableScroll) state.elapsedFrames++;
 
-        if (!state.isGateOpen) return GJBaseGameLayer::processCommands(p0);
+        if (!state.isGateOpen) return GJBaseGameLayer::processCommands(dt, isHalfTick, isLastTick);
 
         if (settings.isStableScroll) {
             if (state.elapsedFrames <= sum) {
