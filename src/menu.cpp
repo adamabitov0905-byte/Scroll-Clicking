@@ -1,10 +1,9 @@
-#include <geode.custom-keybinds/include/Keybinds.hpp>
+#include <Geode/Geode.hpp>
 #include <Geode/binding/MoreOptionsLayer.hpp>
 #include <Geode/binding/ButtonSprite.hpp>
 #include <Geode/ui/GeodeUI.hpp>
 
 using namespace geode::prelude;
-using namespace keybinds;
 
 class SCMenu : public CCLayer {
 private:
@@ -138,18 +137,10 @@ public:
 };
 
 $execute{
-    BindManager::get()->registerBindable({
-        "open_menu"_spr,
-        "Open Menu",
-        "Open Scroll Clicking's menu.",
-        {Keybind::create(KEY_F1)},
-        "Scroll Clicking",
-        false
-    });
-
-    new EventListener([=](InvokeBindEvent* event) {
-        if (event->isDown())
+    // Geode 6: keybinds are declared in mod.json as a "keybind" setting ("open-menu", default F1)
+    listenForKeybindSettingPresses("open-menu", [](Keybind const&, bool down, bool repeat, double) {
+        if (down && !repeat)
             SCMenu::onOpen(CCDirector::sharedDirector()->getRunningScene());
-    return ListenerResult::Propagate;
-    }, InvokeBindFilter(nullptr, "open_menu"_spr));
+        return false; // Propagate
+    });
 }
