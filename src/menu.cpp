@@ -115,7 +115,7 @@ public:
         this->removeFromParentAndCleanup(true);
     }
 
-    bool ccTouchBegan(CDTouch* touch, CCEvent* event) override {
+    bool ccTouchBegan(CCTouch* touch, CCEvent* event) override {
         return true;
     }
 
