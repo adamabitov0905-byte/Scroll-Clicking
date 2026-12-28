@@ -1,14 +1,15 @@
-#include <geode.custom-keybinds/include/Keybinds.hpp>
 #include <Geode/Geode.hpp>
+#include <Geode/binding/PlayLayer.hpp>
 #include "globals.hpp"
 
 using namespace geode::prelude;
-using namespace keybinds;
 
 void Globals::press(bool clickVal) {
     static auto& settings = globals.settings;
+    auto pl = PlayLayer::get();
+    if (!pl) return;
     if (settings.affectP1)
-        InvokeBindEvent("robtop.geometry-dash/jump-p1", clickVal).post();
+        pl->handleButton(clickVal, 1, true);
     if (settings.affectP2)
-        InvokeBindEvent("robtop.geometry-dash/jump-p2", clickVal).post();
+        pl->handleButton(clickVal, 1, false);
 }
