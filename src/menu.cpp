@@ -84,7 +84,7 @@ public:
     }
 
     void openKeybinds(cocos2d::CCObject*) {
-        MoreOptionsLayer::create()->onKeybindings(nullptr);
+        geode::openKeybindsPopup(std::nullopt, Mod::get());
         if (!Mod::get()->setSavedValue("opened-keybinds", true))
             FLAlertLayer::create(
                 "Attention",
@@ -95,10 +95,7 @@ public:
     
     static int getHighestZOrder(CCNode* parent) {
         int maxZ = INT_MIN;
-        CCArray* children = parent->getChildren();
-        CCObject* obj;
-        CCARRAY_FOREACH(children, obj) {
-            auto child = static_cast<CCNode*>(obj);
+        for (auto child : CCArrayExt<CCNode*>(parent->getChildren())) {
             maxZ = std::max(maxZ, child->getZOrder());
         }
         return maxZ;
@@ -118,7 +115,7 @@ public:
         this->removeFromParentAndCleanup(true);
     }
 
-    bool ccTouchBegan(CCTouch* touch, CCEvent* event) override {
+    bool ccTouchBegan(CDTouch* touch, CCEvent* event) override {
         return true;
     }
 
@@ -126,14 +123,14 @@ public:
         CCDirector::sharedDirector()->getTouchDispatcher()->addTargetedDelegate(this, -128, true);
     }
 
-    void keyDown(enumKeyCodes key) override {
+    void keyDown(enumKeyCodes key, double timestamp) override {
         if (key == KEY_Escape) {
             this->onClose(nullptr);
             return;
         }
     }
 
-    void keyUp(enumKeyCodes key) override {}
+    void keyUp(enumKeyCodes key, double timestamp) override {}
 };
 
 $execute{
